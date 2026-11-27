@@ -80,7 +80,7 @@ describe('App', () => {
       'href',
       'https://joaquinluisdavid.github.io/planurse/demo',
     );
-    expect(projects).toHaveLength(3);
+    expect(projects).toHaveLength(4);
   });
 
   it('renders Bao & Co. with live and source links but no demo preview', () => {
@@ -108,6 +108,20 @@ describe('App', () => {
     expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
       'href',
       'https://github.com/joaquinluisdavid/gudtsa',
+    );
+  });
+
+  it('renders LAVÈRE with live and source links', () => {
+    render(<App />);
+    const project = screen.getByRole('article', { name: 'LAVÈRE' });
+
+    expect(within(project).getByRole('link', { name: 'Live site' })).toHaveAttribute(
+      'href',
+      'https://joaquinluisdavid.github.io/lavere/',
+    );
+    expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
+      'href',
+      'https://github.com/joaquinluisdavid/lavere',
     );
   });
 

@@ -41,4 +41,17 @@ export const projects: Project[] = [
     appUrl: 'https://joaquinluisdavid.github.io/gudtsa/',
     sourceUrl: 'https://github.com/joaquinluisdavid/gudtsa',
   },
+  {
+    id: 'lavere',
+    name: 'LAVÈRE',
+    status: 'Concept project · 2026',
+    summary: 'A cinematic concept website for a fictional premium rooftop bar and restaurant in Makati.',
+    description:
+      'LAVÈRE pairs luxury-editorial art direction with immersive storytelling, a signature menu, gallery, reservations flow, and responsive motion to create a polished hospitality experience.',
+    imageUrl: `${import.meta.env.BASE_URL}lavere-homepage.png`,
+    technologies: ['React', 'TypeScript', 'Vite', 'Motion', 'Responsive design'],
+    focus: ['Editorial visual design', 'Scroll-led storytelling', 'Accessible interactions', 'Responsive layouts'],
+    appUrl: 'https://joaquinluisdavid.github.io/lavere/',
+    sourceUrl: 'https://github.com/joaquinluisdavid/lavere',
+  },
 ];
