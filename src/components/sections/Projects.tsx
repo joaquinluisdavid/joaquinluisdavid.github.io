@@ -67,7 +67,7 @@ export function Projects({
                 <img
                   src={project.imageUrl}
                   alt={`${project.name} project preview`}
-                  className="mt-6 w-full rounded-xl border border-line object-cover"
+                  className="mt-6 aspect-[2.1/1] w-full rounded-xl border border-line object-cover"
                 />
               )}
               <p className="mt-6 text-lg leading-relaxed text-fg">{project.summary}</p>

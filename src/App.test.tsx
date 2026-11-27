@@ -74,13 +74,13 @@ describe('App', () => {
     expect(within(project).getByRole('heading', { name: 'Planurse' })).toBeInTheDocument();
     expect(within(section).getAllByText(/AI-assisted/i).length).toBeGreaterThan(0);
     const liveLink = within(project).getByRole('link', { name: 'Live site' });
-    expect(liveLink).toHaveAttribute('href', 'https://joaquinluisdavid.github.io/planurse/');
+    expect(liveLink).toHaveAttribute('href', 'https://planurse.vercel.app');
     expect(liveLink).toHaveClass('bg-accent');
     expect(within(project).getByRole('link', { name: 'Demo preview' })).toHaveAttribute(
       'href',
-      'https://joaquinluisdavid.github.io/planurse/demo',
+      'https://planurse.vercel.app/demo',
     );
-    expect(projects).toHaveLength(4);
+    expect(projects).toHaveLength(5);
   });
 
   it('renders Bao & Co. with live and source links but no demo preview', () => {
@@ -103,7 +103,7 @@ describe('App', () => {
 
     expect(within(project).getByRole('link', { name: 'Live site' })).toHaveAttribute(
       'href',
-      'https://joaquinluisdavid.github.io/gudtsa/',
+      'https://gudtsa.vercel.app',
     );
     expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
       'href',
@@ -117,11 +117,25 @@ describe('App', () => {
 
     expect(within(project).getByRole('link', { name: 'Live site' })).toHaveAttribute(
       'href',
-      'https://joaquinluisdavid.github.io/lavere/',
+      'https://lavere.vercel.app',
     );
     expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
       'href',
       'https://github.com/joaquinluisdavid/lavere',
+    );
+  });
+
+  it('renders VÉRSE Studio with live and source links', () => {
+    render(<App />);
+    const project = screen.getByRole('article', { name: 'VÉRSE Studio' });
+
+    expect(within(project).getByRole('link', { name: 'Live site' })).toHaveAttribute(
+      'href',
+      'https://verse-stud.vercel.app',
+    );
+    expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
+      'href',
+      'https://github.com/joaquinluisdavid/verse',
     );
   });
 
