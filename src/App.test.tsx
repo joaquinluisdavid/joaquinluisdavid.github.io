@@ -80,7 +80,7 @@ describe('App', () => {
       'href',
       'https://joaquinluisdavid.github.io/planurse/demo',
     );
-    expect(projects).toHaveLength(2);
+    expect(projects).toHaveLength(3);
   });
 
   it('renders Bao & Co. with live and source links but no demo preview', () => {
@@ -94,6 +94,20 @@ describe('App', () => {
     expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
       'href',
       'https://github.com/joaquinluisdavid/baoandcoph',
+    );
+  });
+
+  it('renders Gudtsâ Tea Blends with live and source links', () => {
+    render(<App />);
+    const project = screen.getByRole('article', { name: 'Gudtsâ Tea Blends' });
+
+    expect(within(project).getByRole('link', { name: 'Live site' })).toHaveAttribute(
+      'href',
+      'https://joaquinluisdavid.github.io/gudtsa/',
+    );
+    expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
+      'href',
+      'https://github.com/joaquinluisdavid/gudtsa',
     );
   });
 

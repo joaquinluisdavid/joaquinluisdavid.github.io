@@ -28,4 +28,17 @@ export const projects: Project[] = [
     appUrl: 'https://baoandcoph.vercel.app',
     sourceUrl: 'https://github.com/joaquinluisdavid/baoandcoph',
   },
+  {
+    id: 'gudtsa',
+    name: 'Gudtsâ Tea Blends',
+    status: 'Demo project · 2026',
+    summary: 'A menu-led brand website created for Gudtsâ, a Kapampangan-inspired tea blends concept.',
+    description:
+      'Gudtsâ combines product discovery, brand storytelling, and a lightweight shopping experience to present locally inspired tea blends through a warm, editorial interface.',
+    imageUrl: `${import.meta.env.BASE_URL}gudtsa-signage.jpg`,
+    technologies: ['React', 'TypeScript', 'Vite', 'Responsive design'],
+    focus: ['Brand-led visual design', 'Product discovery', 'Interactive filtering', 'Responsive layouts'],
+    appUrl: 'https://joaquinluisdavid.github.io/gudtsa/',
+    sourceUrl: 'https://github.com/joaquinluisdavid/gudtsa',
+  },
 ];
