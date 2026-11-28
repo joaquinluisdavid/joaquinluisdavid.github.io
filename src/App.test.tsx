@@ -147,6 +147,8 @@ describe('App', () => {
     await user.click(screen.getAllByRole('button', { name: /switch to dark theme/i })[0]!);
     expect(document.documentElement).toHaveClass('dark');
     expect(localStorage.getItem('theme')).toBe('dark');
+    expect(document.querySelector('header img')).toHaveAttribute('src', expect.stringMatching(/jld-header-mark\.png$/));
+    expect(document.querySelector('header img')).toHaveClass('invert');
   });
 
   it('opens and closes the mobile navigation', async () => {

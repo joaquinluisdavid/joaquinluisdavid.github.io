@@ -32,7 +32,7 @@ export function Header({ name, theme, onToggleTheme }: HeaderProps) {
             aria-hidden="true"
             width="40"
             height="40"
-            className="h-10 w-10 rounded-md border border-line bg-black object-contain"
+            className={`h-10 w-10 bg-transparent object-contain${theme === 'dark' ? ' invert' : ''}`}
           />
           <span>{name}</span>
         </a>
