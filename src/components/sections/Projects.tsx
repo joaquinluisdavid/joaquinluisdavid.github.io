@@ -30,6 +30,11 @@ function Detail({ label, children }: { label: string; children: string }) {
   );
 }
 
+const categoryLabels = {
+  product: 'Product application',
+  'brand-experience': 'Brand experience',
+} as const;
+
 export function Projects({
   projects,
   timeline,
@@ -46,17 +51,22 @@ export function Projects({
       id="projects"
       eyebrow="Selected projects"
       title="Projects"
-      description="Projects, experience, and practical examples of the work I can contribute to a product team."
+      description="A selection of interfaces and product experiences showing how I turn ideas, workflows, and brand stories into useful web experiences."
     >
       <div className="grid gap-6 lg:grid-cols-2">
         {projects.map((project) => (
           <Reveal key={project.id}>
             <article
               aria-labelledby={`project-${project.id}`}
-              className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 sm:p-8"
+              className={`flex h-full flex-col rounded-2xl border border-line bg-surface p-6 sm:p-8 ${
+                project.category === 'product' ? 'lg:col-span-2' : ''
+              }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
+                  <p className="font-mono text-xs uppercase tracking-wider text-muted">
+                    {categoryLabels[project.category]}
+                  </p>
                   <p className="font-mono text-xs uppercase tracking-wider text-accent">{project.status}</p>
                   <h3 id={`project-${project.id}`} className="mt-3 font-display text-3xl tracking-tight">
                     {project.name}
@@ -67,7 +77,13 @@ export function Projects({
                 <img
                   src={project.imageUrl}
                   alt={`${project.name} project preview`}
-                  className="mt-6 aspect-[2.1/1] w-full rounded-xl border border-line object-cover"
+                  width={project.imageWidth}
+                  height={project.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  className={`mt-6 w-full rounded-xl border border-line object-cover ${
+                    project.category === 'product' ? 'aspect-[2.4/1]' : 'aspect-[2.1/1]'
+                  }`}
                 />
               )}
               <p className="mt-6 text-lg leading-relaxed text-fg">{project.summary}</p>
@@ -75,17 +91,22 @@ export function Projects({
               {(project.demoUrl || project.appUrl || project.sourceUrl) && (
                 <div className="mt-6 mb-6 flex flex-wrap gap-3">
                   {project.appUrl && (
-                    <ButtonLink href={project.appUrl} external variant="primary">
+                    <ButtonLink
+                      href={project.appUrl}
+                      external
+                      variant="primary"
+                      aria-label={`Visit ${project.name}`}
+                    >
                       Live site <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </ButtonLink>
                   )}
                   {project.demoUrl && (
-                    <ButtonLink href={project.demoUrl} external>
+                    <ButtonLink href={project.demoUrl} external aria-label={`View ${project.name} demo preview`}>
                       Demo preview <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </ButtonLink>
                   )}
                   {project.sourceUrl && (
-                    <ButtonLink href={project.sourceUrl} external>
+                    <ButtonLink href={project.sourceUrl} external aria-label={`View ${project.name} source code`}>
                       Source code <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </ButtonLink>
                   )}
@@ -102,7 +123,7 @@ export function Projects({
       <div id="career-journey" className="scroll-mt-24 mt-20 border-t border-line pt-12">
         <h3 className="font-display text-3xl tracking-tight">Career journey</h3>
         <p className="mt-3 max-w-3xl leading-relaxed text-muted">
-          How my frontend experience has grown through different product and delivery responsibilities.
+          How my frontend experience has grown through different product and delivery responsibilities, with selected contributions that show the kind of work I can bring to a team.
         </p>
         <ol className="relative mt-10 space-y-10 border-l border-line pl-8 sm:pl-12">
           {timeline.map((entry) => (
@@ -132,10 +153,10 @@ export function Projects({
           ))}
         </ol>
       </div>
-      <div className="mt-20 border-t border-line pt-12">
-        <h3 className="font-display text-3xl tracking-tight">Career highlights</h3>
+      <div className="mt-16">
+        <h3 className="font-display text-3xl tracking-tight">Selected contributions</h3>
         <p className="mt-3 max-w-3xl leading-relaxed text-muted">
-          Examples of challenges I have helped address as part of a product team. Recent implementation work was AI-assisted.
+          Examples of challenges I have helped address as part of a product team, grouped with the journey they grew from. Recent implementation work was AI-assisted.
         </p>
         <div className="mt-10 space-y-6">
           {highlights.map((highlight) => (

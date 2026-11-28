@@ -8,6 +8,7 @@ interface ButtonLinkProps {
   children: ReactNode;
   /** Open in a new tab (for off-site links). */
   external?: boolean;
+  'aria-label'?: string;
 }
 
 const variants: Record<Variant, string> = {
@@ -16,10 +17,11 @@ const variants: Record<Variant, string> = {
   ghost: 'text-muted hover:text-fg',
 };
 
-export function ButtonLink({ href, variant = 'secondary', children, external = false }: ButtonLinkProps) {
+export function ButtonLink({ href, variant = 'secondary', children, external = false, 'aria-label': ariaLabel }: ButtonLinkProps) {
   return (
     <a
       href={href}
+      aria-label={ariaLabel}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${variants[variant]}`}
     >

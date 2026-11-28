@@ -24,7 +24,7 @@ describe('App', () => {
 
   it('renders every section as a labelled landmark', () => {
     render(<App />);
-    for (const name of [/building and improving web applications/i, /broad toolkit/i, /more about my experience/i, /^Projects$/i, /what you’re building/i]) {
+    for (const name of [/making complex products easier to use/i, /broad toolkit/i, /more about my experience/i, /^Projects$/i, /what you’re building/i]) {
       expect(screen.getByRole('region', { name })).toBeInTheDocument();
     }
   });
@@ -59,6 +59,13 @@ describe('App', () => {
     expect(items.map((item) => item.textContent?.slice(0, 4))).toEqual(['2023', '2024', '2025', '2026']);
   });
 
+  it('combines the career journey and contributions under one experience section', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Career journey' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Selected contributions' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Career highlights' })).not.toBeInTheDocument();
+  });
+
   it('renders all engineering highlights with their detail sections', () => {
     render(<App />);
     expect(highlights).toHaveLength(5);
@@ -72,11 +79,13 @@ describe('App', () => {
     const section = screen.getByRole('region', { name: /^Projects$/i });
     const project = screen.getByRole('article', { name: 'Planurse' });
     expect(within(project).getByRole('heading', { name: 'Planurse' })).toBeInTheDocument();
+    expect(within(project).getByText('Product application')).toBeInTheDocument();
+    expect(within(project).getByRole('img', { name: 'Planurse project preview' })).toHaveAttribute('loading', 'lazy');
     expect(within(section).getAllByText(/AI-assisted/i).length).toBeGreaterThan(0);
-    const liveLink = within(project).getByRole('link', { name: 'Live site' });
+    const liveLink = within(project).getByRole('link', { name: 'Visit Planurse' });
     expect(liveLink).toHaveAttribute('href', 'https://planurse.vercel.app');
     expect(liveLink).toHaveClass('bg-accent');
-    expect(within(project).getByRole('link', { name: 'Demo preview' })).toHaveAttribute(
+    expect(within(project).getByRole('link', { name: 'View Planurse demo preview' })).toHaveAttribute(
       'href',
       'https://planurse.vercel.app/demo',
     );
@@ -87,11 +96,11 @@ describe('App', () => {
     render(<App />);
     const project = screen.getByRole('article', { name: 'Bao & Co.' });
 
-    const liveLink = within(project).getByRole('link', { name: 'Live site' });
+    const liveLink = within(project).getByRole('link', { name: 'Visit Bao & Co.' });
     expect(liveLink).toHaveAttribute('href', 'https://baoandcoph.vercel.app');
     expect(liveLink).toHaveClass('bg-accent');
-    expect(within(project).queryByRole('link', { name: 'Demo preview' })).not.toBeInTheDocument();
-    expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
+    expect(within(project).queryByRole('link', { name: 'View Bao & Co. demo preview' })).not.toBeInTheDocument();
+    expect(within(project).getByRole('link', { name: 'View Bao & Co. source code' })).toHaveAttribute(
       'href',
       'https://github.com/joaquinluisdavid/baoandcoph',
     );
@@ -101,11 +110,11 @@ describe('App', () => {
     render(<App />);
     const project = screen.getByRole('article', { name: 'Gudtsâ Tea Blends' });
 
-    expect(within(project).getByRole('link', { name: 'Live site' })).toHaveAttribute(
+    expect(within(project).getByRole('link', { name: 'Visit Gudtsâ Tea Blends' })).toHaveAttribute(
       'href',
       'https://gudtsa.vercel.app',
     );
-    expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
+    expect(within(project).getByRole('link', { name: 'View Gudtsâ Tea Blends source code' })).toHaveAttribute(
       'href',
       'https://github.com/joaquinluisdavid/gudtsa',
     );
@@ -115,11 +124,11 @@ describe('App', () => {
     render(<App />);
     const project = screen.getByRole('article', { name: 'LAVÈRE' });
 
-    expect(within(project).getByRole('link', { name: 'Live site' })).toHaveAttribute(
+    expect(within(project).getByRole('link', { name: 'Visit LAVÈRE' })).toHaveAttribute(
       'href',
       'https://lavere.vercel.app',
     );
-    expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
+    expect(within(project).getByRole('link', { name: 'View LAVÈRE source code' })).toHaveAttribute(
       'href',
       'https://github.com/joaquinluisdavid/lavere',
     );
@@ -129,11 +138,11 @@ describe('App', () => {
     render(<App />);
     const project = screen.getByRole('article', { name: 'VÉRSE Studio' });
 
-    expect(within(project).getByRole('link', { name: 'Live site' })).toHaveAttribute(
+    expect(within(project).getByRole('link', { name: 'Visit VÉRSE Studio' })).toHaveAttribute(
       'href',
       'https://verse-stud.vercel.app',
     );
-    expect(within(project).getByRole('link', { name: 'Source code' })).toHaveAttribute(
+    expect(within(project).getByRole('link', { name: 'View VÉRSE Studio source code' })).toHaveAttribute(
       'href',
       'https://github.com/joaquinluisdavid/verse',
     );
@@ -160,6 +169,18 @@ describe('App', () => {
     expect(screen.getByRole('navigation', { name: 'Mobile' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /close menu/i }));
     expect(screen.queryByRole('navigation', { name: 'Mobile' })).not.toBeInTheDocument();
+  });
+
+  it('keeps primary navigation focused on the main destinations', () => {
+    render(<App />);
+    const navigation = screen.getByRole('navigation', { name: 'Primary' });
+
+    expect(within(navigation).getAllByRole('link')).toHaveLength(3);
+    expect(within(navigation).getByRole('link', { name: 'About' })).toHaveAttribute('href', '#about');
+    expect(within(navigation).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '#projects');
+    expect(within(navigation).getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#contact');
+    expect(within(navigation).queryByRole('link', { name: 'What I bring' })).not.toBeInTheDocument();
+    expect(within(navigation).queryByRole('link', { name: 'CV & credentials' })).not.toBeInTheDocument();
   });
 });
 

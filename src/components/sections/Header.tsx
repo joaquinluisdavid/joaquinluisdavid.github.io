@@ -6,8 +6,6 @@ import { ThemeToggle } from '../ui/ThemeToggle';
 
 const navItems = [
   { href: '#about', label: 'About' },
-  { href: '#expertise', label: 'What I bring' },
-  { href: '#credentials', label: 'CV & credentials' },
   { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -54,7 +52,7 @@ export function Header({ name, theme, onToggleTheme }: HeaderProps) {
             aria-controls="mobile-nav"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMenuOpen((open) => !open)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-muted"
           >
             {menuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
           </button>

@@ -52,10 +52,13 @@ export interface EngineeringHighlight {
 export interface Project {
   id: string;
   name: string;
+  category: 'product' | 'brand-experience';
   status: string;
   summary: string;
   description: string;
   imageUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   technologies: string[];
   focus: string[];
   demoUrl?: string;
