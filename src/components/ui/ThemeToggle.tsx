@@ -6,13 +6,15 @@ interface ThemeToggleProps {
   onToggle: () => void;
 }
 
-/** Compact theme toggle showing the theme that will be activated next. */
+/** Compact switch for selecting the dark theme. */
 export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
   const dark = theme === 'dark';
   return (
     <button
       type="button"
-      aria-label={dark ? 'Use light theme' : 'Use dark theme'}
+      role="switch"
+      aria-checked={dark}
+      aria-label="Dark theme"
       onClick={onToggle}
       className="group inline-flex h-11 w-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-sunken"
     >
