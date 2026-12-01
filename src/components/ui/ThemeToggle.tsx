@@ -6,16 +6,17 @@ interface ThemeToggleProps {
   onToggle: () => void;
 }
 
+/** Compact theme toggle showing the theme that will be activated next. */
 export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
-  const next = theme === 'dark' ? 'light' : 'dark';
+  const dark = theme === 'dark';
   return (
     <button
       type="button"
+      aria-label={dark ? 'Use light theme' : 'Use dark theme'}
       onClick={onToggle}
-      aria-label={`Switch to ${next} theme`}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+      className="group inline-flex h-11 w-11 items-center justify-center rounded-md text-ink transition-colors hover:bg-sunken"
     >
-      {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+      {dark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
     </button>
   );
 }

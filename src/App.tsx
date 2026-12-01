@@ -1,19 +1,20 @@
 import { About } from './components/sections/About';
+import { Capabilities } from './components/sections/Capabilities';
 import { Contact } from './components/sections/Contact';
-import { CareerResources } from './components/sections/CareerResources';
-import { Expertise } from './components/sections/Expertise';
+import { Experience } from './components/sections/Experience';
 import { Footer } from './components/sections/Footer';
 import { Header } from './components/sections/Header';
 import { Hero } from './components/sections/Hero';
-import { Projects } from './components/sections/Projects';
-import { skillGroups } from './data/expertise';
-import { aiContributions } from './data/ai-contributions';
-import { certificates, cvFileName } from './data/career-resources';
-import { timeline } from './data/experience';
-import { highlights } from './data/highlights';
-import { projects } from './data/projects';
-import { aboutParagraphs, profile } from './data/profile';
+import { Work } from './components/sections/Work';
+import { aiPractice, capabilityLayers, practiceAreas } from './data/capabilities';
+import { bellini, caseStudies, changelog, roles } from './data/experience';
+import { aboutParagraphs, credentials, cvFileName, keyFacts, profile } from './data/profile';
+import { brandProjects, featuredProjects } from './data/projects';
 import { useTheme } from './hooks/useTheme';
+import { assetUrl } from './lib/media';
+
+const cvUrl = assetUrl(cvFileName);
+const cvViewUrl = assetUrl('cv.html');
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
@@ -22,18 +23,18 @@ export default function App() {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-5 focus:py-2.5 focus:text-on-ink"
       >
         Skip to content
       </a>
       <Header name={profile.name} theme={theme} onToggleTheme={toggleTheme} />
       <main id="main">
-        <Hero profile={profile} />
-        <About paragraphs={aboutParagraphs} />
-        <Expertise groups={skillGroups} />
-        <CareerResources cvFileName={cvFileName} certificates={certificates} />
-        <Projects projects={projects} timeline={timeline} highlights={highlights} aiContributions={aiContributions} />
-        <Contact profile={profile} />
+        <Hero profile={profile} cvUrl={cvViewUrl} />
+        <About paragraphs={aboutParagraphs} keyFacts={keyFacts} credentials={credentials} cvUrl={cvViewUrl} cvDownloadUrl={cvUrl} />
+        <Work featured={featuredProjects} brand={brandProjects} />
+        <Experience roles={roles} product={bellini} caseStudies={caseStudies} changelog={changelog} />
+        <Capabilities layers={capabilityLayers} practiceAreas={practiceAreas} aiPractice={aiPractice} />
+        <Contact profile={profile} cvUrl={cvViewUrl} cvDownloadUrl={cvUrl} />
       </main>
       <Footer name={profile.name} />
     </>

@@ -1,29 +1,26 @@
-import { motion, useReducedMotion } from 'motion/react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useInView } from '../../hooks/useInView';
 
 interface RevealProps {
   children: ReactNode;
+  /** Stagger offset in milliseconds. */
   delay?: number;
   className?: string;
 }
 
-/** Fades content in once when scrolled into view; renders statically for reduced-motion users. */
+/** Fades content up once when scrolled into view. Styling lives in CSS, which disables it for reduced motion. */
 export function Reveal({ children, delay = 0, className }: RevealProps) {
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const { ref, inView } = useInView<HTMLDivElement>();
 
   return (
-    <motion.div
+    <div
+      ref={ref}
+      data-reveal=""
+      data-visible={inView ? '' : undefined}
+      style={delay ? ({ '--reveal-delay': `${delay}ms` } as CSSProperties) : undefined}
       className={className}
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay, ease: 'easeOut' }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

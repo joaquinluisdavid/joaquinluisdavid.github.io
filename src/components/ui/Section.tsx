@@ -1,29 +1,35 @@
 import type { ReactNode } from 'react';
 import { Container } from './Container';
-import { Reveal } from './Reveal';
 
 interface SectionProps {
   id: string;
-  eyebrow: string;
+  label: string;
   title: string;
   description?: string;
+  /** `midnight` renders the section in the dark palette regardless of the active theme. */
+  tone?: 'default' | 'midnight';
   children: ReactNode;
 }
 
-/** Landmark section with a labelled heading; `scroll-mt` clears the sticky header. */
-export function Section({ id, eyebrow, title, description, children }: SectionProps) {
+/**
+ * The heading block never animates, so in-page anchor jumps always land on visible content.
+ */
+export function Section({ id, label, title, description, tone = 'default', children }: SectionProps) {
   const headingId = `${id}-heading`;
+  const toneClass = tone === 'midnight' ? 'dark border-t border-rule bg-paper text-ink' : '';
   return (
-    <section id={id} aria-labelledby={headingId} className="scroll-mt-16 border-t border-line py-20 sm:py-28">
+    <section id={id} aria-labelledby={headingId} className={`py-16 sm:py-20 lg:py-24 ${toneClass}`}>
       <Container>
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
-          <h2 id={headingId} className="mt-3 max-w-3xl font-display text-3xl tracking-tight sm:text-4xl">
-            {title}
-          </h2>
-          {description ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{description}</p> : null}
-        </Reveal>
-        <div className="mt-12">{children}</div>
+        <header className="relative grid gap-x-6 gap-y-5 border-t border-rule-strong pt-5 lg:grid-cols-12">
+          <p className="text-label text-muted lg:col-span-3">{label}</p>
+          <div className="lg:col-span-9">
+            <h2 id={headingId} className="max-w-4xl text-display-lg">
+              {title}
+            </h2>
+            {description ? <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{description}</p> : null}
+          </div>
+        </header>
+        <div className="mt-14 sm:mt-20">{children}</div>
       </Container>
     </section>
   );

@@ -1,72 +1,273 @@
 @import 'tailwindcss';
 
-/* Semantic palette: components use these names, never raw colours. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Midnight Engineering palette. Components use these semantic names, never raw colours.
+  - accent       cobalt for text, rules, and small marks (AA on every surface in both themes)
+  - accent-fill  saturated cobalt reserved for the single solid CTA and signal lines
+  - signal       availability state only
+*/
 :root {
-  --bg: #f5f5f5;
-  --surface: #ffffff;
-  --line: #e5e5e5;
-  --fg: #171717;
-  --muted: #666666;
-  --accent: #404040;
-  --accent-fg: #ffffff;
+  --paper: #f5f7fa;
+  --raised: #ffffff;
+  --sunken: #edf1f6;
+  --ink: #172033;
+  --muted: #586378;
+  --rule: #e1e6ee;
+  --rule-strong: #c9d1de;
+  --accent: #2457d6;
+  --accent-fill: #2457d6;
+  --on-accent: #ffffff;
+  --signal: #0f9f6e;
+  --on-ink: #f5f7fa;
 }
 
 .dark {
-  --bg: #0a0a0a;
-  --surface: #141414;
-  --line: #2b2b2b;
-  --fg: #f5f5f5;
-  --muted: #a3a3a3;
-  --accent: #d4d4d4;
-  --accent-fg: #141414;
+  --paper: #080d18;
+  --raised: #0e1726;
+  --sunken: #0b1220;
+  --ink: #e8edf5;
+  --muted: #8f9bb0;
+  --rule: #172236;
+  --rule-strong: #243149;
+  --accent: #7ba2ff;
+  --accent-fill: #2563eb;
+  --on-accent: #ffffff;
+  --signal: #34d399;
+  --on-ink: #080d18;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
-  --color-fg: var(--fg);
+  --color-paper: var(--paper);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
   --color-accent: var(--accent);
-  --color-accent-fg: var(--accent-fg);
+  --color-accent-fill: var(--accent-fill);
+  --color-on-accent: var(--on-accent);
+  --color-signal: var(--signal);
+  --color-on-ink: var(--on-ink);
 
-  --font-display: 'Segoe UI', Arial, sans-serif;
-  --font-sans: 'Segoe UI', Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fluid display scale: one family, contrast through size, weight, and tracking. */
+@utility text-display-xl {
+  font-size: clamp(2.75rem, 1.3rem + 5.2vw, 6.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  font-weight: 580;
+}
+@utility text-display-lg {
+  font-size: clamp(2rem, 1.35rem + 2.8vw, 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 560;
+}
+@utility text-display-md {
+  font-size: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 540;
+}
+/* Metadata voice: mono, small, quiet. Reserved for indices, coordinates, stacks, and status. */
+@utility text-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     color-scheme: light;
+    -webkit-text-size-adjust: 100%;
   }
   html.dark {
     color-scheme: dark;
   }
   body {
-    background-color: var(--color-bg);
-    color: var(--color-fg);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: 2px;
   }
   ::selection {
-    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    background: color-mix(in srgb, var(--color-accent-fill) 32%, transparent);
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-    }
+}
+
+@layer components {
+  /* Underline that draws in from the left on hover and focus. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-out-expo), color 0.2s ease;
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .mark {
+    -webkit-mask: var(--mark-url) center / contain no-repeat;
+    mask: var(--mark-url) center / contain no-repeat;
+    background-color: currentColor;
+  }
+
+  .status-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 9999px;
+    background: var(--color-signal);
+  }
+
+  /* Vertical spine of the hero stack schematic; the signal segment travels down it. */
+  .schematic-spine {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    background: var(--color-rule-strong);
+  }
+  .schematic-spine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, var(--color-accent-fill) 10%, transparent 20%);
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s var(--ease-out-expo),
+      transform 0.7s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal][data-visible] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .status-dot[data-live]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: status-pulse 2.6s var(--ease-out-expo) infinite;
+  }
+
+  .schematic-spine::after {
+    opacity: 1;
+    animation: spine-travel 5.5s cubic-bezier(0.45, 0, 0.25, 1) 0.8s infinite;
+  }
+
+  /* Workflow diagrams: a signal travels node to node once the diagram is in view. */
+  [data-flow] .flow-node {
+    transition:
+      border-color 0.4s ease,
+      color 0.4s ease,
+      background-color 0.4s ease;
+    transition-delay: calc(var(--i) * 260ms + 200ms);
+  }
+  [data-flow] .flow-link::after {
+    transform: scaleX(0);
+    transition: transform 0.26s linear;
+    transition-delay: calc(var(--i) * 260ms + 330ms);
+  }
+  [data-flow][data-visible] .flow-link::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes status-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  70%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes spine-travel {
+  from {
+    transform: translateY(-20%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.flow-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: var(--color-accent-fill);
+}
+[data-flow][data-visible] .flow-node {
+  border-color: var(--color-rule-strong);
+  background-color: var(--color-raised);
+  color: var(--color-ink);
+}
+
+/* Theme switch: a short cross-fade when the View Transitions API is available. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  [data-flow] .flow-node {
+    border-color: var(--color-rule-strong);
+    background-color: var(--color-raised);
+    color: var(--color-ink);
   }
 }
