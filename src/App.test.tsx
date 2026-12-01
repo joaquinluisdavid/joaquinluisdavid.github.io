@@ -17,7 +17,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: profile.name })).toBeInTheDocument();
     expect(screen.getByText(profile.role, { selector: 'p' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: profile.portrait.alt })).toHaveAttribute('loading', 'eager');
-    expect(screen.getByRole('link', { name: /view selected work/i })).toHaveAttribute('href', '#work');
+    expect(screen.getByRole('link', { name: /view my work/i })).toHaveAttribute('href', '#work');
     expect(screen.getByRole('link', { name: /read the experience/i })).toHaveAttribute('href', '#experience');
     expect(screen.getAllByRole('link', { name: 'View CV (PDF)' })[0]).toHaveAttribute('href', cvViewHref);
   });

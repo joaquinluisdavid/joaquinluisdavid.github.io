@@ -43,7 +43,7 @@ export function Hero({ profile, cvUrl }: HeroProps) {
 
             <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap sm:items-center">
               <ButtonLink href="#work">
-                View selected work
+                View my work
                 <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
               </ButtonLink>
               <ButtonLink href="#experience" variant="secondary">
