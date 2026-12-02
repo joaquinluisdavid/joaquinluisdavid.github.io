@@ -47,7 +47,7 @@ export function Hero({ profile, cvUrl }: HeroProps) {
                 <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
               </ButtonLink>
               <ButtonLink href="#experience" variant="secondary">
-                Read the experience
+                Read my experience
               </ButtonLink>
             </div>
             <div className="mt-4 flex flex-wrap gap-x-6">
@@ -59,6 +59,9 @@ export function Hero({ profile, cvUrl }: HeroProps) {
               </ArrowLink>
               <ArrowLink href={profile.linkedin} external aria-label="LinkedIn profile">
                 LinkedIn
+              </ArrowLink>
+              <ArrowLink href={profile.facebook} external aria-label="Facebook profile">
+                Facebook
               </ArrowLink>
             </div>
           </div>

@@ -25,7 +25,7 @@
     <meta name="twitter:description" content="Clear interfaces for complicated products. TypeScript, integrations, data workflows, and automated testing." />
     <meta name="twitter:image" content="https://joaquinluisdavid.github.io/og-image.png" />
 
-    <meta name="theme-color" content="#f5f7fa" />
+    <meta name="theme-color" content="#080d18" />
     <link rel="icon" type="image/png" sizes="48x48" href="%BASE_URL%favicon.png" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
 
@@ -43,10 +43,10 @@
       }
     </script>
     <script>
-      // Apply the saved or system theme before first paint to avoid a flash.
+      // Apply the saved or default dark theme before first paint to avoid a flash.
       try {
         var stored = localStorage.getItem('theme');
-        var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var dark = stored ? stored === 'dark' : true;
         if (dark) {
           document.documentElement.classList.add('dark');
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#080d18');

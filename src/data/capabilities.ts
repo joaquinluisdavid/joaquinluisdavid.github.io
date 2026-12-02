@@ -12,7 +12,7 @@ export const capabilityLayers: CapabilityLayer[] = [
     id: 'interface',
     name: 'Interface',
     focus: 'Editors, navigation, configuration tools, modals, and reusable components built from UI/UX designs.',
-    tools: [...pro('Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS'), ...personal('React', 'Next.js', 'Vite', 'Tailwind CSS')],
+    tools: [...pro('Angular', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'), ...personal('React', 'Next.js', 'Vite')],
   },
   {
     id: 'integration',
@@ -20,13 +20,12 @@ export const capabilityLayers: CapabilityLayer[] = [
     focus: 'Maintaining source-control connections and implementing AI chat integrations with third-party services.',
     tools: pro(
       'REST APIs',
-      'OpenAI API',
-      'Gemini API',
-      'Claude API',
-      'GitHub API',
-      'GitLab API',
-      'Bitbucket API',
-      'OpenAI Responses API',
+      'GitHub',
+      'GitLab',
+      'Bitbucket',
+      'OpenAI',
+      'OpenAI Responses',
+      'Copilot',
     ),
   },
   {

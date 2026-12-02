@@ -17,6 +17,7 @@ export interface Profile {
   email: string;
   github: string;
   linkedin: string;
+  facebook: string;
   location: string;
   timeZone: string;
   timeZoneLabel: string;
@@ -65,6 +66,7 @@ export interface Role {
 
 export interface EmployerProduct {
   name: string;
+  website: string;
   status: string;
   summary: string;
   description: string;

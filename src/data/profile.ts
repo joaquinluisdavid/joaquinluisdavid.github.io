@@ -8,6 +8,7 @@ export const profile: Profile = {
   email: 'joaquinluismdavid@gmail.com',
   github: 'https://github.com/joaquinluisdavid',
   linkedin: 'https://www.linkedin.com/in/joaquin-luis-david-87b34319b/',
+  facebook: 'https://www.facebook.com/jlmdavid',
   location: 'Pampanga, Philippines',
   timeZone: 'Asia/Manila',
   timeZoneLabel: 'UTC+8',

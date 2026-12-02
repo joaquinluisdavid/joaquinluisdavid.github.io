@@ -88,6 +88,11 @@ export function Contact({ profile, cvUrl, cvDownloadUrl }: ContactProps) {
               </ArrowLink>
             </li>
             <li>
+              <ArrowLink href={profile.facebook} external>
+                Facebook
+              </ArrowLink>
+            </li>
+            <li>
               <ArrowLink href={cvUrl} external aria-label="View CV (PDF)">
                 View CV
               </ArrowLink>

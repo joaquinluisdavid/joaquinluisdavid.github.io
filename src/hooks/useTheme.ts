@@ -5,7 +5,6 @@ export type Theme = 'dark' | 'light';
 
 const STORAGE_KEY = 'theme';
 const THEME_COLORS: Record<Theme, string> = { light: '#f5f7fa', dark: '#080d18' };
-const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 function readStoredTheme(): Theme | null {
   try {
@@ -16,31 +15,17 @@ function readStoredTheme(): Theme | null {
   }
 }
 
-function readSystemTheme(): Theme {
-  return typeof window.matchMedia === 'function' && window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
-}
-
 /**
- * Follows the operating-system theme until the visitor picks one explicitly;
- * an explicit choice is persisted. Mirrors the theme to <html> and <meta name="theme-color">.
+ * Defaults to the dark theme until the visitor picks one explicitly; an explicit
+ * choice is persisted. Mirrors the theme to <html> and <meta name="theme-color">.
  */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => readStoredTheme() ?? readSystemTheme());
+  const [theme, setTheme] = useState<Theme>(() => readStoredTheme() ?? 'dark');
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
   }, [theme]);
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return;
-    const query = window.matchMedia(DARK_QUERY);
-    const onChange = (event: MediaQueryListEvent) => {
-      if (!readStoredTheme()) setTheme(event.matches ? 'dark' : 'light');
-    };
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
 
   const toggleTheme = useCallback(() => {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';

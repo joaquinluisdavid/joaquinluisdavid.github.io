@@ -16,7 +16,7 @@ export function About({ paragraphs, keyFacts, credentials, cvUrl, cvDownloadUrl 
   const [lede, ...rest] = paragraphs;
 
   return (
-    <Section id={id} label={label} title="Frontend development across interfaces and services">
+    <Section id={id} label={label} title="Who I am as a developer">
       <div className="grid gap-x-6 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-8">
           {lede ? <p className="text-xl leading-snug tracking-tight sm:text-2xl sm:leading-snug">{lede}</p> : null}

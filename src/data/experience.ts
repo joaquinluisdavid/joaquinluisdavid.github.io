@@ -36,6 +36,7 @@ export const roles: Role[] = [
 
 export const bellini: EmployerProduct = {
   name: 'Bellini',
+  website: 'https://www.lonti.com/bellini',
   status: 'Professional project · Discontinued',
   summary: 'An AI-assisted enterprise app builder that helped developers create adaptable web and mobile applications.',
   description:
@@ -44,7 +45,9 @@ export const bellini: EmployerProduct = {
   technologies: ['Angular', 'TypeScript', 'Node.js', 'LoopBack', 'REST APIs', 'OpenAI', 'Cypress', 'Playwright'],
   contributions: [
     'Built and maintained frontend workflows for visual application building, reusable components, API-connected features, and business-ready templates.',
-    'Maintained source-control workflows and implemented AI chat integrations for OpenAI, Gemini, and Claude models.',
+    'Implemented AI chat integrations and maintained source-control workflows.',
+    'Troubleshot and resolved frontend and backend issues involving authorization, data synchronization, concurrency, and third-party integrations.',
+    'Developed and maintained automated unit, UI, and end-to-end tests with Jest, Mocha, Cypress, and Playwright, including regression testing and test failure investigation.',
   ],
 };
 
@@ -65,9 +68,9 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       'AI features need to fit real user workflows. Responses must be useful to the application, tools must be used safely, and conversation context should stay coherent.',
     contribution:
-      'Implemented AI chat integrations for OpenAI, Gemini, and Claude, including structured responses, tool validation and routing, conversation history, and safe handling of provider outcomes.',
+      'Implemented AI chat integrations for OpenAI, and Copilot, including structured responses, tool validation and routing, conversation history, and safe handling of provider outcomes.',
     flow: ['Conversation history', 'Structured response', 'Tool validation', 'Routing'],
-    technologies: ['OpenAI API', 'Gemini API', 'Claude API', 'TypeScript', 'Node.js'],
+    technologies: ['OpenAI', 'Copilot', 'TypeScript', 'Node.js'],
   },
   {
     id: 'editing',

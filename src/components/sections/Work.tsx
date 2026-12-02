@@ -16,7 +16,7 @@ export function Work({ featured, brand }: WorkProps) {
       id={id}
       label={label}
       title="Interfaces, interactions, and systems"
-      description="Product applications and brand experiences, built with equal attention to interface and implementation."
+      description="Things I've designed and built, combining thoughtful interfaces, hands-on development, and AI-assisted workflows."
     >
       <div className="grid gap-6 md:grid-cols-2">
         {[...featured, ...brand].map((project) => (

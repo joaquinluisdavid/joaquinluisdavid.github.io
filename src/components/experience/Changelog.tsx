@@ -20,11 +20,11 @@ export function Changelog({ entries }: { entries: ChangelogEntry[] }) {
               <p className="mt-4 max-w-3xl leading-relaxed text-muted">{entry.summary}</p>
               <ul className="mt-5 grid max-w-4xl gap-x-8 gap-y-2 sm:grid-cols-2">
                 {entry.changes.map((change) => (
-                  <li key={change} className="flex gap-3 text-[0.95rem] leading-snug">
+                  <li key={change} className="grid grid-cols-[auto_1fr] items-start gap-3 text-[0.95rem] leading-snug">
                     <span aria-hidden="true" className="font-mono text-accent">
                       +
                     </span>
-                    {change}
+                    <span>{change}</span>
                   </li>
                 ))}
               </ul>

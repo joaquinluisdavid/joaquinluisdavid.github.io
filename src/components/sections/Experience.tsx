@@ -3,6 +3,7 @@ import { sectionMeta } from '../../data/sections';
 import type { CaseStudy as CaseStudyContent, ChangelogEntry, EmployerProduct, Role } from '../../types/content';
 import { CaseStudy } from '../experience/CaseStudy';
 import { Changelog } from '../experience/Changelog';
+import { ArrowLink } from '../ui/ArrowLink';
 import { Frame } from '../ui/Frame';
 import { Reveal } from '../ui/Reveal';
 import { ResponsiveImage } from '../ui/ResponsiveImage';
@@ -95,6 +96,9 @@ export function Experience({ roles, product, caseStudies, changelog }: Experienc
               <span className="sr-only">Technologies: </span>
               {product.technologies.join(' / ')}
             </p>
+            <ArrowLink href={product.website} external aria-label={`View ${product.name} website`} className="mt-4">
+              View {product.name}
+            </ArrowLink>
           </div>
         </div>
       </Subsection>

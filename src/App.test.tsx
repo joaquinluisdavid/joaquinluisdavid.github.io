@@ -18,8 +18,9 @@ describe('App', () => {
     expect(screen.getByText(profile.role, { selector: 'p' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: profile.portrait.alt })).toHaveAttribute('loading', 'eager');
     expect(screen.getByRole('link', { name: /view my work/i })).toHaveAttribute('href', '#work');
-    expect(screen.getByRole('link', { name: /read the experience/i })).toHaveAttribute('href', '#experience');
+    expect(screen.getByRole('link', { name: /read my experience/i })).toHaveAttribute('href', '#experience');
     expect(screen.getAllByRole('link', { name: 'View CV (PDF)' })[0]).toHaveAttribute('href', cvViewHref);
+    expect(screen.getByRole('link', { name: 'Facebook profile' })).toHaveAttribute('href', profile.facebook);
   });
 
   it('renders every page section as a labelled landmark, in navigation order', () => {
@@ -37,7 +38,7 @@ describe('App', () => {
 
   it('presents featured projects as case studies with their links', () => {
     render(<App />);
-    expect(screen.getByText('Product applications and brand experiences, built with equal attention to interface and implementation.')).toBeInTheDocument();
+    expect(screen.getByText("Things I've designed and built, combining thoughtful interfaces, hands-on development, and AI-assisted workflows.")).toBeInTheDocument();
     for (const project of featuredProjects) {
       const article = screen.getByRole('article', { name: project.name });
       expect(within(article).getByRole('img', { name: project.image.alt })).toHaveAttribute('loading', 'lazy');
@@ -80,6 +81,7 @@ describe('App', () => {
       expect(within(experience).getByText(role.period)).toBeInTheDocument();
     }
     expect(within(experience).getByRole('img', { name: bellini.image.alt })).toBeInTheDocument();
+    expect(within(experience).getByRole('link', { name: 'View Bellini website' })).toHaveAttribute('href', bellini.website);
 
     for (const study of caseStudies) {
       const article = within(experience).getByRole('article', { name: study.title });
@@ -122,7 +124,7 @@ describe('App', () => {
 
   it('offers CV access and verifiable credentials in About', () => {
     render(<App />);
-    const about = screen.getByRole('region', { name: /frontend development across interfaces and services/i });
+    const about = screen.getByRole('region', { name: /who I am as a developer/i });
 
     expect(within(about).getByRole('link', { name: 'View work experience' })).toHaveAttribute('href', '#experience');
     expect(within(about).getByRole('link', { name: 'View CV (PDF)' })).toHaveAttribute('href', cvViewHref);
@@ -164,6 +166,7 @@ describe('App', () => {
     expect(within(contact).getByRole('link', { name: 'Send an email' })).toHaveAttribute('href', `mailto:${profile.email}`);
     expect(within(contact).getByRole('link', { name: 'View CV (PDF)' })).toHaveAttribute('href', cvViewHref);
     expect(within(contact).getByRole('link', { name: 'Download CV (PDF)' })).toHaveAttribute('href', cvHref);
+    expect(within(contact).getByRole('link', { name: 'Facebook' })).toHaveAttribute('href', profile.facebook);
     expect(contact.querySelector('time')?.getAttribute('datetime')).toMatch(/^\d{2}:\d{2}\+08:00$/);
   });
 
@@ -185,9 +188,9 @@ describe('App', () => {
     expect(screen.queryByRole('navigation', { name: 'Mobile' })).not.toBeInTheDocument();
   });
 
-  it('follows the system theme until the visitor chooses one, then persists the choice', async () => {
+  it('defaults to dark until the visitor chooses a theme, then persists the choice', async () => {
     const originalMatchMedia = window.matchMedia;
-    window.matchMedia = ((query: string) => ({ ...originalMatchMedia(query), matches: query.includes('dark') })) as typeof window.matchMedia;
+    window.matchMedia = ((query: string) => ({ ...originalMatchMedia(query), matches: false })) as typeof window.matchMedia;
 
     try {
       render(<App />);
